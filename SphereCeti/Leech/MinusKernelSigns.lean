@@ -24,8 +24,8 @@ imaginary axis.
 
 ## Implementation notes
 
-The discriminant is positive by its theta-product formula. For `ψ_T`, the quadratic numerator
-becomes `7 (H₂ - H₃/2)² + H₃²/4`.
+The discriminant is positive by `TauCeti.ModularForm.discriminant_pos_of_re_eq_zero`. For `ψ_T`,
+the quadratic numerator becomes `7 (H₂ - H₃/2)² + H₃²/4`.
 -/
 
 public section
@@ -35,19 +35,11 @@ open scoped UpperHalfPlane ComplexOrder
 
 namespace SphereCeti.Leech
 
-private theorem discriminant_pos (τ : ℍ) (hτ : τ.re = 0) :
-    0 < _root_.ModularForm.discriminant τ := by
-  rw [discriminant_eq_theta_product]
-  apply div_pos
-  · exact pow_pos (mul_pos (mul_pos (H₂_pos_of_re_eq_zero τ hτ)
-      (H₃_pos_of_re_eq_zero τ hτ)) (H₄_pos_of_re_eq_zero τ hτ)) 2
-  · norm_num [Complex.lt_def]
-
 /-- The Leech function `ψ_I` is strictly positive and real on the positive imaginary axis. -/
 theorem psiI_pos_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : 0 < psiI τ := by
   have ha := H₂_pos_of_re_eq_zero τ hτ
   have hb := H₄_pos_of_re_eq_zero τ hτ
-  have hd := discriminant_pos τ hτ
+  have hd := discriminant_pos_of_re_eq_zero τ hτ
   rw [psiI_def]
   simp only [Pi.div_apply, Pi.add_apply, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply,
     smul_eq_mul, CuspForm.coe_discriminant]
@@ -59,7 +51,7 @@ theorem psiI_pos_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : 0 < psiI τ := by
 theorem psiS_neg_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : psiS τ < 0 := by
   have ha := H₂_pos_of_re_eq_zero τ hτ
   have hb := H₄_pos_of_re_eq_zero τ hτ
-  have hd := discriminant_pos τ hτ
+  have hd := discriminant_pos_of_re_eq_zero τ hτ
   rw [psiS_eq]
   simp only [Pi.neg_apply, Pi.div_apply, Pi.add_apply, Pi.smul_apply, Pi.mul_apply,
     Pi.pow_apply, smul_eq_mul, CuspForm.coe_discriminant]
@@ -80,7 +72,7 @@ private theorem psiT_factor (τ : ℍ) :
 theorem psiT_pos_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : 0 < psiT τ := by
   have ha := H₂_pos_of_re_eq_zero τ hτ
   have hc := H₃_pos_of_re_eq_zero τ hτ
-  have hd := discriminant_pos τ hτ
+  have hd := discriminant_pos_of_re_eq_zero τ hτ
   have hia : (H₂ τ).im = 0 := (Complex.pos_iff.mp ha).2.symm
   have hic : (H₃ τ).im = 0 := (Complex.pos_iff.mp hc).2.symm
   have hs : (0 : ℂ) ≤ (H₂ τ - H₃ τ / 2) ^ 2 :=
