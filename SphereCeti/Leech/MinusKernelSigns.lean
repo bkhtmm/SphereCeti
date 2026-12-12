@@ -16,16 +16,25 @@ public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.ImaginaryAxis
 On the positive imaginary axis `ψ_I` and `ψ_T` are strictly positive real numbers,
 whereas `ψ_S` is strictly negative.
 
-These signs serve the sign arguments of the Leech `-1` eigenfunction construction. The ray kernel
-`minusKernelRay = -2 ψ_S` is strictly positive on the imaginary axis, as the `example` at the end
-of this file checks, and the strict signs of `ψ_I` and `ψ_T` likewise fix the signs of the contour
-integrands built from them. Being strict, they also show that these functions do not vanish on the
-imaginary axis.
+These signs serve the sign arguments for the contour integral that defines the `-1`
+eigencomponent of the Leech magic function. Two of its contour pieces, the central leg `0 → i` and
+the vertical ray from `i` to `i∞`, lie on the positive imaginary axis, where the Gaussian factor
+`exp(πi ‖x‖² z) = exp(-π ‖x‖² t)` at `z = it` is positive. There the integrands therefore have the
+signs of their kernels: the central kernel `-2 ψ_I` is strictly negative, and the ray kernel
+`minusKernelRay = -2 ψ_S` is strictly positive, as the `example` at the end of this file checks.
+Being strict, the signs also show that `ψ_I`, `ψ_S` and `ψ_T` do not vanish on the imaginary axis.
+
+## Main statements
+
+* `SphereCeti.Leech.psiI_pos_of_re_eq_zero`: `0 < ψ_I` on the imaginary axis.
+* `SphereCeti.Leech.psiS_neg_of_re_eq_zero`: `ψ_S < 0` on the imaginary axis.
+* `SphereCeti.Leech.psiT_pos_of_re_eq_zero`: `0 < ψ_T` on the imaginary axis.
 
 ## Implementation notes
 
-The discriminant is positive by `TauCeti.ModularForm.discriminant_pos_of_re_eq_zero`. For `ψ_T`,
-the quadratic numerator becomes `7 (H₂ - H₃/2)² + H₃²/4`.
+The numerators of `ψ_I` and `-ψ_S` are sums of positive theta monomials, and their denominator
+`Δ²` is positive by `TauCeti.ModularForm.discriminant_pos_of_re_eq_zero`. The sign of `ψ_T` then
+follows from `ψ_T = ψ_I - ψ_S`.
 -/
 
 public section
@@ -60,30 +69,10 @@ theorem psiS_neg_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : psiS τ < 0 := by
   · positivity
   · exact pow_pos hd 2
 
-private theorem psiT_factor (τ : ℍ) :
-    psiT τ = H₃ τ ^ 5 * (7 * (H₂ τ - H₃ τ / 2) ^ 2 + H₃ τ ^ 2 / 4) /
-      _root_.ModularForm.discriminant τ ^ 2 := by
-  rw [psiT_eq]
-  simp only [Pi.div_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply,
-    Pi.pow_apply, smul_eq_mul, CuspForm.coe_discriminant]
-  ring
-
-/-- Completing the square proves `ψ_T` is strictly positive and real on the imaginary axis. -/
+/-- The Leech function `ψ_T` is strictly positive and real on the positive imaginary axis. -/
 theorem psiT_pos_of_re_eq_zero (τ : ℍ) (hτ : τ.re = 0) : 0 < psiT τ := by
-  have ha := H₂_pos_of_re_eq_zero τ hτ
-  have hc := H₃_pos_of_re_eq_zero τ hτ
-  have hd := discriminant_pos_of_re_eq_zero τ hτ
-  have hia : (H₂ τ).im = 0 := (Complex.pos_iff.mp ha).2.symm
-  have hic : (H₃ τ).im = 0 := (Complex.pos_iff.mp hc).2.symm
-  have hs : (0 : ℂ) ≤ (H₂ τ - H₃ τ / 2) ^ 2 :=
-    Complex.sq_nonneg_iff.mpr (by simp [hia, hic])
-  rw [psiT_factor]
-  apply div_pos
-  · apply mul_pos (pow_pos hc 5)
-    exact add_pos_of_nonneg_of_pos
-      (mul_nonneg (by norm_num [Complex.le_def]) hs)
-      (div_pos (pow_pos hc 2) (by norm_num [Complex.lt_def]))
-  · exact pow_pos hd 2
+  rw [eq_sub_of_add_eq psiI_eq_psiT_add_psiS.symm]
+  exact sub_pos.mpr (lt_trans (psiS_neg_of_re_eq_zero τ hτ) (psiI_pos_of_re_eq_zero τ hτ))
 
 -- The corrected factor `−2 ψ_S` makes the ray kernel strictly positive on the imaginary axis.
 example (τ : ℍ) (hτ : τ.re = 0) : 0 < minusKernelRay τ := by
