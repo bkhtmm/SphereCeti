@@ -14,10 +14,17 @@ public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.JacobiIdentity
 # Strict imaginary-axis signs of the E8 minus modular functions
 
 On the positive imaginary axis `ψ_I` and `ψ_T` are positive real numbers, whereas `ψ_S`
-is negative. Jacobi's identity factors the non-manifest numerators as positive polynomials
-in `H₂` and `H₄`. These statements retain strict signs, so the corresponding factors do not vanish.
+is negative.
 
-The proofs are independent algebraic factorizations of the existing explicit formulas.
+These signs serve the sign arguments of the E8 `-1` eigenfunction construction. The ray kernel
+`minusKernelRay = -2 ψ_S` (Viazovska (52)) is strictly positive on the imaginary axis, as the
+`example` at the end of this file checks, and the strict signs of `ψ_I` and `ψ_T` likewise fix
+the signs of the contour integrands built from them. Being strict, they also show that these
+functions do not vanish on the imaginary axis.
+
+## Implementation notes
+
+Jacobi's identity factors the non-manifest numerators as positive polynomials in `H₂` and `H₄`.
 -/
 
 public section
