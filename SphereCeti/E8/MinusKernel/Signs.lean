@@ -16,11 +16,14 @@ public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.JacobiIdentity
 On the positive imaginary axis `ψ_I` and `ψ_T` are positive real numbers, whereas `ψ_S`
 is negative.
 
-These signs serve the sign arguments of the E8 `-1` eigenfunction construction. The ray kernel
-`minusKernelRay = -2 ψ_S` (Viazovska (52)) is strictly positive on the imaginary axis, as the
-`example` at the end of this file checks, and the strict signs of `ψ_I` and `ψ_T` likewise fix
-the signs of the contour integrands built from them. Being strict, they also show that these
-functions do not vanish on the imaginary axis.
+These signs serve the sign arguments for the contour integral that defines the `-1`
+eigencomponent of the E8 magic function. Two of its contour pieces, the central leg `0 → i` and
+the vertical ray from `i` to `i∞`, lie on the positive imaginary axis, where the Gaussian factor
+`exp(πi ‖x‖² z) = exp(-π ‖x‖² t)` at `z = it` is positive. There the integrands therefore have the
+signs of their kernels: the central kernel `minusKernelCentral = -2 ψ_I` is strictly negative, and
+the ray kernel `minusKernelRay = -2 ψ_S` (Viazovska (52)) is strictly positive, as the `example` at
+the end of this file checks. Being strict, the signs also show that `ψ_I`, `ψ_S` and `ψ_T` do not
+vanish on the imaginary axis.
 
 ## Implementation notes
 
