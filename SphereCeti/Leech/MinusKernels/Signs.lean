@@ -6,7 +6,7 @@ Authors: Bakhyt Momunov
 
 module
 
-public import SphereCeti.Leech.MinusKernels
+public import SphereCeti.Leech.MinusKernels.Basic
 public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.Discriminant
 public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.ImaginaryAxis
 
