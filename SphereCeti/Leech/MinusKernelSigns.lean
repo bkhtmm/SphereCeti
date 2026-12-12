@@ -14,10 +14,18 @@ public import SphereCeti.NumberTheory.ModularForms.JacobiTheta.ImaginaryAxis
 # Strict imaginary-axis signs of the Leech minus modular functions
 
 On the positive imaginary axis `ψ_I` and `ψ_T` are strictly positive real numbers,
-whereas `ψ_S` is strictly negative. The discriminant is positive by its theta-product formula.
-For `ψ_T`, the quadratic numerator becomes `7 (H₂ - H₃/2)² + H₃²/4`.
+whereas `ψ_S` is strictly negative.
 
-The proofs are independent algebraic factorizations of the existing explicit formulas.
+These signs serve the sign arguments of the Leech `-1` eigenfunction construction. The ray kernel
+`minusKernelRay = -2 ψ_S` is strictly positive on the imaginary axis, as the `example` at the end
+of this file checks, and the strict signs of `ψ_I` and `ψ_T` likewise fix the signs of the contour
+integrands built from them. Being strict, they also show that these functions do not vanish on the
+imaginary axis.
+
+## Implementation notes
+
+The discriminant is positive by its theta-product formula. For `ψ_T`, the quadratic numerator
+becomes `7 (H₂ - H₃/2)² + H₃²/4`.
 -/
 
 public section
